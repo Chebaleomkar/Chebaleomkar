@@ -59,7 +59,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 687,
    "title": "Count a routine's failures from when it was last switched on",
    "url": "https://github.com/CopilotKit/OpenBot/pull/687",
@@ -67,7 +67,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 680,
    "title": "Check text files out with LF, and find test paths on Windows",
    "url": "https://github.com/CopilotKit/OpenBot/pull/680",
@@ -75,7 +75,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 682,
    "title": "Let start.sh and stop.sh see their own processes on Windows",
    "url": "https://github.com/CopilotKit/OpenBot/pull/682",
@@ -83,7 +83,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 683,
    "title": "Say which .env keys are yours without miscounting them, and list Automatic Learning",
    "url": "https://github.com/CopilotKit/OpenBot/pull/683",
@@ -91,7 +91,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 685,
    "title": "Constant-time comparison for the supervisor token (CWE-208)",
    "url": "https://github.com/CopilotKit/OpenBot/pull/685",
@@ -99,7 +99,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 686,
    "title": "Refuse a tenant package that repeats itself instead of failing at boot",
    "url": "https://github.com/CopilotKit/OpenBot/pull/686",
@@ -107,7 +107,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 688,
    "title": "Give a package skill's slug the shape the skills API accepts",
    "url": "https://github.com/CopilotKit/OpenBot/pull/688",
@@ -115,7 +115,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 689,
    "title": "Keep a channel cursor to the microsecond so no channel falls between pages",
    "url": "https://github.com/CopilotKit/OpenBot/pull/689",
@@ -123,7 +123,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 690,
    "title": "Answer a refused credential revoke or rotation with 404 or 409, not 500",
    "url": "https://github.com/CopilotKit/OpenBot/pull/690",
@@ -131,7 +131,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 692,
    "title": "Take a proxy password with a bare % as written instead of failing every command",
    "url": "https://github.com/CopilotKit/OpenBot/pull/692",
@@ -139,7 +139,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 706,
    "title": "Refuse a malformed IP range in an egress rule instead of reading it as /0",
    "url": "https://github.com/CopilotKit/OpenBot/pull/706",
@@ -147,7 +147,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 707,
    "title": "Fit a webhook payload whose top-level fields alone exceed the cap, instead of looping forever",
    "url": "https://github.com/CopilotKit/OpenBot/pull/707",
@@ -155,7 +155,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 708,
    "title": "Address only the longer of two @names in a group, and not a Bot named by an email address",
    "url": "https://github.com/CopilotKit/OpenBot/pull/708",
@@ -163,7 +163,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 709,
    "title": "Answer a policy-refused memory sync with 400 and its reason, not 503",
    "url": "https://github.com/CopilotKit/OpenBot/pull/709",
@@ -171,7 +171,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 710,
    "title": "Reach IPv6 addresses over plain HTTP and through an IPv6 upstream in the egress filter",
    "url": "https://github.com/CopilotKit/OpenBot/pull/710",
@@ -179,7 +179,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 712,
    "title": "Answer a non-JSON body to the approvals API with 400, not 500",
    "url": "https://github.com/CopilotKit/OpenBot/pull/712",
@@ -187,7 +187,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 713,
    "title": "Keep a Bot's saved group reply when handing it on fails",
    "url": "https://github.com/CopilotKit/OpenBot/pull/713",
@@ -195,7 +195,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 691,
    "title": "Make a repeat channel delete a no-op instead of a second announcement and audit row",
    "url": "https://github.com/CopilotKit/OpenBot/pull/691",
@@ -203,7 +203,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 731,
    "title": "Offer coordination tools only to a run that may call them",
    "url": "https://github.com/CopilotKit/OpenBot/pull/731",
@@ -211,7 +211,7 @@
   },
   {
    "repo": "CopilotKit/OpenDots",
-   "stars": 6983,
+   "stars": 6982,
    "number": 35,
    "title": "Make npm run dev and check-format work on Windows",
    "url": "https://github.com/CopilotKit/OpenDots/pull/35",
@@ -227,7 +227,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17142,
+   "stars": 17144,
    "number": 788,
    "title": "Deduplicate a Bot-formed memory per Bot, and keep forgetting person-wide",
    "url": "https://github.com/CopilotKit/OpenBot/pull/788",
@@ -235,7 +235,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17360,
+   "stars": 17361,
    "number": 4659,
    "title": "Keep the suggestion fence in inline /improve threads",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4659",
@@ -243,7 +243,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17360,
+   "stars": 17361,
    "number": 4796,
    "title": "Retry MR diffs with 20 per page when GitLab answers HTTP 500",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4796",
@@ -251,7 +251,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17360,
+   "stars": 17361,
    "number": 4794,
    "title": "Give each custom risk shape search a time budget",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4794",
@@ -267,7 +267,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17360,
+   "stars": 17361,
    "number": 4797,
    "title": "Add an opt-in CI artifact findings section",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4797",
@@ -645,7 +645,7 @@
   },
   {
    "repo": "microsoft/terminal",
-   "stars": 105791,
+   "stars": 105792,
    "number": 21136,
    "title": "Don't snap panes to a grid that has no size yet",
    "url": "https://github.com/microsoft/terminal/pull/21136",

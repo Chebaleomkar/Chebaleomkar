@@ -118,7 +118,6 @@ export function drawGraph(merged, today) {
     months,
     axis: ticks.map((n) => `<path class="track" d="M${LEFT} ${y(n)}H${RIGHT}"/><text class="muted" x="${LEFT - 10}" y="${y(n) + 4}" text-anchor="end">${n}</text>`).join("")
       + `<text class="name" x="0" y="${CURVE_TOP + 5}">Merged pull requests</text>`
-      + `<text class="muted" x="0" y="${CURVE_TOP + 27}">Code I wrote that other</text><text class="muted" x="0" y="${CURVE_TOP + 45}">open-source teams accepted</text>`
       + `<text class="muted" x="0" y="${TOP - 8}">Project</text><text class="muted" x="${WIDTH}" y="${TOP - 8}" text-anchor="end">Merged</text>`,
     curve: `<path class="area" d="${path}V${CURVE_BOTTOM}H${LEFT}Z"/><path class="curve" pathLength="1" d="${path}"/>`
       + `<path class="glint" pathLength="1" d="${path}"><animate attributeName="stroke-dashoffset" values=".06;-.95;-1.01;-1.01" keyTimes="0;${TRAVEL};${TRAVEL + 0.04};1" ${loop}/></path>`

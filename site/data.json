@@ -485,7 +485,7 @@
   },
   {
    "repo": "sgl-project/sglang",
-   "stars": 40322,
+   "stars": 40323,
    "number": 51862,
    "title": "Weight_exporter: Return failure for an uninitialized send group instead of crashing",
    "url": "https://github.com/sgl-project/sglang/pull/51862",

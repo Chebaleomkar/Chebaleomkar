@@ -1,0 +1,663 @@
+{
+ "today": "2026-12-30",
+ "merged": [
+  {
+   "repo": "LMCache/LMCache",
+   "stars": 12718,
+   "number": 5302,
+   "title": "Convert async_request logging to %-format (#5178)",
+   "url": "https://github.com/LMCache/LMCache/pull/5302",
+   "date": "2026-09-24"
+  },
+  {
+   "repo": "subconscious-systems/subconscious",
+   "stars": 76,
+   "number": 76,
+   "title": "Detect curl-installed OpenCode in ~/.opencode/bin",
+   "url": "https://github.com/subconscious-systems/subconscious/pull/76",
+   "date": "2026-09-25"
+  },
+  {
+   "repo": "supermemoryai/company-brain",
+   "stars": 1198,
+   "number": 16,
+   "title": "Make a fresh clone pass tests and typecheck, on Windows too",
+   "url": "https://github.com/supermemoryai/company-brain/pull/16",
+   "date": "2026-09-26"
+  },
+  {
+   "repo": "supermemoryai/company-brain",
+   "stars": 1198,
+   "number": 14,
+   "title": "Fail fast when Code Mode returns a value JSON can't carry",
+   "url": "https://github.com/supermemoryai/company-brain/pull/14",
+   "date": "2026-09-26"
+  },
+  {
+   "repo": "supermemoryai/opencode-supermemory",
+   "stars": 1702,
+   "number": 94,
+   "title": "Create the OpenCode config directory before writing install defaults",
+   "url": "https://github.com/supermemoryai/opencode-supermemory/pull/94",
+   "date": "2026-09-27"
+  },
+  {
+   "repo": "supermemoryai/opencode-supermemory",
+   "stars": 1702,
+   "number": 96,
+   "title": "Send the real plugin version during login",
+   "url": "https://github.com/supermemoryai/opencode-supermemory/pull/96",
+   "date": "2026-09-27"
+  },
+  {
+   "repo": "subconscious-systems/subconscious",
+   "stars": 76,
+   "number": 84,
+   "title": "Sync README, TUI README, and registry with the CLI",
+   "url": "https://github.com/subconscious-systems/subconscious/pull/84",
+   "date": "2026-09-28"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 687,
+   "title": "Count a routine's failures from when it was last switched on",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/687",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 680,
+   "title": "Check text files out with LF, and find test paths on Windows",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/680",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 682,
+   "title": "Let start.sh and stop.sh see their own processes on Windows",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/682",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 683,
+   "title": "Say which .env keys are yours without miscounting them, and list Automatic Learning",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/683",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 685,
+   "title": "Constant-time comparison for the supervisor token (CWE-208)",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/685",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 686,
+   "title": "Refuse a tenant package that repeats itself instead of failing at boot",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/686",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 688,
+   "title": "Give a package skill's slug the shape the skills API accepts",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/688",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 689,
+   "title": "Keep a channel cursor to the microsecond so no channel falls between pages",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/689",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 690,
+   "title": "Answer a refused credential revoke or rotation with 404 or 409, not 500",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/690",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 692,
+   "title": "Take a proxy password with a bare % as written instead of failing every command",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/692",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 706,
+   "title": "Refuse a malformed IP range in an egress rule instead of reading it as /0",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/706",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 707,
+   "title": "Fit a webhook payload whose top-level fields alone exceed the cap, instead of looping forever",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/707",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 708,
+   "title": "Address only the longer of two @names in a group, and not a Bot named by an email address",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/708",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 709,
+   "title": "Answer a policy-refused memory sync with 400 and its reason, not 503",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/709",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 710,
+   "title": "Reach IPv6 addresses over plain HTTP and through an IPv6 upstream in the egress filter",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/710",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 712,
+   "title": "Answer a non-JSON body to the approvals API with 400, not 500",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/712",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 713,
+   "title": "Keep a Bot's saved group reply when handing it on fails",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/713",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 691,
+   "title": "Make a repeat channel delete a no-op instead of a second announcement and audit row",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/691",
+   "date": "2026-10-02"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 731,
+   "title": "Offer coordination tools only to a run that may call them",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/731",
+   "date": "2026-10-05"
+  },
+  {
+   "repo": "CopilotKit/OpenDots",
+   "stars": 6983,
+   "number": 35,
+   "title": "Make npm run dev and check-format work on Windows",
+   "url": "https://github.com/CopilotKit/OpenDots/pull/35",
+   "date": "2026-10-05"
+  },
+  {
+   "repo": "LMCache/LMCache",
+   "stars": 12718,
+   "number": 5301,
+   "title": "Convert top-level utility logging to %-format (#5187)",
+   "url": "https://github.com/LMCache/LMCache/pull/5301",
+   "date": "2026-10-21"
+  },
+  {
+   "repo": "CopilotKit/OpenBot",
+   "stars": 17130,
+   "number": 788,
+   "title": "Deduplicate a Bot-formed memory per Bot, and keep forgetting person-wide",
+   "url": "https://github.com/CopilotKit/OpenBot/pull/788",
+   "date": "2026-11-02"
+  },
+  {
+   "repo": "The-PR-Agent/pr-agent",
+   "stars": 17354,
+   "number": 4659,
+   "title": "Keep the suggestion fence in inline /improve threads",
+   "url": "https://github.com/The-PR-Agent/pr-agent/pull/4659",
+   "date": "2026-11-04"
+  },
+  {
+   "repo": "The-PR-Agent/pr-agent",
+   "stars": 17354,
+   "number": 4796,
+   "title": "Retry MR diffs with 20 per page when GitLab answers HTTP 500",
+   "url": "https://github.com/The-PR-Agent/pr-agent/pull/4796",
+   "date": "2026-11-09"
+  },
+  {
+   "repo": "The-PR-Agent/pr-agent",
+   "stars": 17354,
+   "number": 4794,
+   "title": "Give each custom risk shape search a time budget",
+   "url": "https://github.com/The-PR-Agent/pr-agent/pull/4794",
+   "date": "2026-11-09"
+  },
+  {
+   "repo": "The-PR-Agent/skills",
+   "stars": 4,
+   "number": 5,
+   "title": "Add README with the skill list and install steps",
+   "url": "https://github.com/The-PR-Agent/skills/pull/5",
+   "date": "2026-11-09"
+  },
+  {
+   "repo": "The-PR-Agent/pr-agent",
+   "stars": 17354,
+   "number": 4797,
+   "title": "Add an opt-in CI artifact findings section",
+   "url": "https://github.com/The-PR-Agent/pr-agent/pull/4797",
+   "date": "2026-11-09"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 2999,
+   "title": "List Rust as a prerequisite for bun run dev",
+   "url": "https://github.com/nuphos/nuphos/pull/2999",
+   "date": "2026-11-16"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 3038,
+   "title": "Don't start a signed-out CLI to read its models",
+   "url": "https://github.com/nuphos/nuphos/pull/3038",
+   "date": "2026-11-16"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 3357,
+   "title": "Cancel a PR's older Android run when it gets a new push",
+   "url": "https://github.com/nuphos/nuphos/pull/3357",
+   "date": "2026-11-17"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 3359,
+   "title": "Run typecheck, tests and the build on Linux",
+   "url": "https://github.com/nuphos/nuphos/pull/3359",
+   "date": "2026-11-18"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 3370,
+   "title": "Cover the MCP server entry point",
+   "url": "https://github.com/nuphos/nuphos/pull/3370",
+   "date": "2026-11-18"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 183,
+   "title": "Add GitHub Copilot CLI adapter",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/183",
+   "date": "2026-11-18"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 186,
+   "title": "Add portable context artifact with Claude Code and Codex readers",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/186",
+   "date": "2026-11-18"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 3372,
+   "title": "Say a paused Box resumes on send instead of offline",
+   "url": "https://github.com/nuphos/nuphos/pull/3372",
+   "date": "2026-11-18"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 4459,
+   "title": "Move the status builders out of the two files on the line cap",
+   "url": "https://github.com/nuphos/nuphos/pull/4459",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 4143,
+   "title": "Log a permission request lost to a restarting host as a warning",
+   "url": "https://github.com/nuphos/nuphos/pull/4143",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 4141,
+   "title": "Push a Bot's rename and face to every chat it is in",
+   "url": "https://github.com/nuphos/nuphos/pull/4141",
+   "date": "2026-11-23"
+  },
+  {
+   "repo": "LMCache/LMCache",
+   "stars": 12718,
+   "number": 6808,
+   "title": "Keep Mamba hybrids working after vLLM removed mamba_cache_mode",
+   "url": "https://github.com/LMCache/LMCache/pull/6808",
+   "date": "2026-11-25"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 5302,
+   "title": "Log once when a computer's agent signs out",
+   "url": "https://github.com/nuphos/nuphos/pull/5302",
+   "date": "2026-11-27"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 5346,
+   "title": "Stop resuming archived conversations after a runtime reconnect",
+   "url": "https://github.com/nuphos/nuphos/pull/5346",
+   "date": "2026-11-28"
+  },
+  {
+   "repo": "nuphos/nuphos",
+   "stars": 1146,
+   "number": 5299,
+   "title": "Keep report_task data in a session with no parent",
+   "url": "https://github.com/nuphos/nuphos/pull/5299",
+   "date": "2026-11-30"
+  },
+  {
+   "repo": "llm-d/llm-d-router",
+   "stars": 532,
+   "number": 5944,
+   "title": "Remove repeated ports from epp.endpoint_target_ports",
+   "url": "https://github.com/llm-d/llm-d-router/pull/5944",
+   "date": "2026-12-24"
+  },
+  {
+   "repo": "llm-d/llm-d-router",
+   "stars": 532,
+   "number": 5942,
+   "title": "Share startup config checks with --validate-config",
+   "url": "https://github.com/llm-d/llm-d-router/pull/5942",
+   "date": "2026-12-24"
+  },
+  {
+   "repo": "llm-d/llm-d-router",
+   "stars": 532,
+   "number": 5945,
+   "title": "Warn when enableEviction is ignored",
+   "url": "https://github.com/llm-d/llm-d-router/pull/5945",
+   "date": "2026-12-28"
+  }
+ ],
+ "open": [
+  {
+   "repo": "warpdotdev/claude-code-warp",
+   "stars": 247,
+   "number": 50,
+   "title": "Add Windows notification support via native toast fallback",
+   "url": "https://github.com/warpdotdev/claude-code-warp/pull/50",
+   "date": "2026-05-17"
+  },
+  {
+   "repo": "supermemoryai/company-brain",
+   "stars": 1198,
+   "number": 20,
+   "title": "Let DMs read the private channels you're in",
+   "url": "https://github.com/supermemoryai/company-brain/pull/20",
+   "date": "2026-09-27"
+  },
+  {
+   "repo": "supermemoryai/opencode-supermemory",
+   "stars": 1702,
+   "number": 92,
+   "title": "Use the loaded supermemory config file in install and status",
+   "url": "https://github.com/supermemoryai/opencode-supermemory/pull/92",
+   "date": "2026-09-27"
+  },
+  {
+   "repo": "supermemoryai/opencode-supermemory",
+   "stars": 1702,
+   "number": 98,
+   "title": "Align README and command help text with current behavior",
+   "url": "https://github.com/supermemoryai/opencode-supermemory/pull/98",
+   "date": "2026-09-27"
+  },
+  {
+   "repo": "supermemoryai/company-brain",
+   "stars": 1198,
+   "number": 22,
+   "title": "Let a read-only lease be upgraded to write",
+   "url": "https://github.com/supermemoryai/company-brain/pull/22",
+   "date": "2026-09-27"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 184,
+   "title": "Add Continue CLI adapter",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/184",
+   "date": "2026-11-16"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 185,
+   "title": "Add Cline CLI adapter",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/185",
+   "date": "2026-11-16"
+  },
+  {
+   "repo": "vllm-project/vllm",
+   "stars": 99879,
+   "number": 68133,
+   "title": "Keep prefill stats consistent after recovered KV load failure",
+   "url": "https://github.com/vllm-project/vllm/pull/68133",
+   "date": "2026-11-17"
+  },
+  {
+   "repo": "sgl-project/sglang",
+   "stars": 40322,
+   "number": 51862,
+   "title": "Weight_exporter: Return failure for an uninitialized send group instead of crashing",
+   "url": "https://github.com/sgl-project/sglang/pull/51862",
+   "date": "2026-11-20"
+  },
+  {
+   "repo": "LMCache/LMCache",
+   "stars": 12718,
+   "number": 6805,
+   "title": "Update Qwen hybrid unified block sizes for vLLM's 64-token default",
+   "url": "https://github.com/LMCache/LMCache/pull/6805",
+   "date": "2026-11-20"
+  },
+  {
+   "repo": "traceroot-ai/traceroot",
+   "stars": 1763,
+   "number": 3231,
+   "title": "Read an explicit bucket's width when marking a bucket partial",
+   "url": "https://github.com/traceroot-ai/traceroot/pull/3231",
+   "date": "2026-11-21"
+  },
+  {
+   "repo": "traceroot-ai/traceroot",
+   "stars": 1763,
+   "number": 3232,
+   "title": "Fill a session's input/output only from traces in the window",
+   "url": "https://github.com/traceroot-ai/traceroot/pull/3232",
+   "date": "2026-11-21"
+  },
+  {
+   "repo": "traceroot-ai/traceroot",
+   "stars": 1763,
+   "number": 3233,
+   "title": "Keep a span's attributes when it also sets explicit metadata",
+   "url": "https://github.com/traceroot-ai/traceroot/pull/3233",
+   "date": "2026-11-21"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 187,
+   "title": "Add boxxkite context export",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/187",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 188,
+   "title": "Add GitHub Copilot CLI context reader",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/188",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 189,
+   "title": "Make main pass its own lint and test jobs again",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/189",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 190,
+   "title": "Fix five tests that fail only on Linux CI",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/190",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 191,
+   "title": "Don't require a global WebSocket to construct a client",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/191",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "EvAlssment/boxxkite",
+   "stars": 22,
+   "number": 192,
+   "title": "Make the root and control-plane suites order-independent",
+   "url": "https://github.com/EvAlssment/boxxkite/pull/192",
+   "date": "2026-11-22"
+  },
+  {
+   "repo": "traceroot-ai/traceroot",
+   "stars": 1763,
+   "number": 3300,
+   "title": "Keep unextracted gen_ai.* attributes in span metadata",
+   "url": "https://github.com/traceroot-ai/traceroot/pull/3300",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "traceroot-ai/traceroot",
+   "stars": 1763,
+   "number": 3301,
+   "title": "Run backend tests in parallel with pytest-xdist",
+   "url": "https://github.com/traceroot-ai/traceroot/pull/3301",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "traceroot-ai/traceroot",
+   "stars": 1763,
+   "number": 3302,
+   "title": "Split frontend tests across four runners",
+   "url": "https://github.com/traceroot-ai/traceroot/pull/3302",
+   "date": "2026-11-24"
+  },
+  {
+   "repo": "CarSmallGuo/deveco-code",
+   "stars": 61,
+   "number": 4,
+   "title": "Add Linux x64 target",
+   "url": "https://github.com/CarSmallGuo/deveco-code/pull/4",
+   "date": "2026-12-13"
+  },
+  {
+   "repo": "microsoft/terminal",
+   "stars": 105790,
+   "number": 21136,
+   "title": "Don't snap panes to a grid that has no size yet",
+   "url": "https://github.com/microsoft/terminal/pull/21136",
+   "date": "2026-12-29"
+  },
+  {
+   "repo": "MalibuAI/malibu-exchange-sdk",
+   "stars": 1,
+   "number": 29,
+   "title": "Accept public keys that start with a dash in verify-bid",
+   "url": "https://github.com/MalibuAI/malibu-exchange-sdk/pull/29",
+   "date": "2026-12-30"
+  },
+  {
+   "repo": "MalibuAI/malibu-exchange-sdk",
+   "stars": 1,
+   "number": 30,
+   "title": "Withdraw offers on SIGTERM and SIGINT",
+   "url": "https://github.com/MalibuAI/malibu-exchange-sdk/pull/30",
+   "date": "2026-12-30"
+  },
+  {
+   "repo": "MalibuAI/malibu",
+   "stars": 2,
+   "number": 672,
+   "title": "Add a strict CSP to the sign-in callback page",
+   "url": "https://github.com/MalibuAI/malibu/pull/672",
+   "date": "2026-12-30"
+  },
+  {
+   "repo": "MalibuAI/malibu-exchange-sdk",
+   "stars": 1,
+   "number": 31,
+   "title": "Measure decode tok/s from the first token to the last",
+   "url": "https://github.com/MalibuAI/malibu-exchange-sdk/pull/31",
+   "date": "2026-12-30"
+  },
+  {
+   "repo": "MalibuAI/malibu-exchange-sdk",
+   "stars": 1,
+   "number": 32,
+   "title": "Time out stalled exchange requests in the pull starter and malibu-bench",
+   "url": "https://github.com/MalibuAI/malibu-exchange-sdk/pull/32",
+   "date": "2026-12-30"
+  },
+  {
+   "repo": "MalibuAI/malibu-core",
+   "stars": 1,
+   "number": 719,
+   "title": "Give each Codex thread its own hybrid routing pin",
+   "url": "https://github.com/MalibuAI/malibu-core/pull/719",
+   "date": "2026-12-30"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 468" width="860" height="468" role="img">
+<title>52 pull requests merged into 11 projects</title>
+<style>
+text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1f2328}
+.total{font-size:76px;font-weight:700;letter-spacing:-3px}
+.name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
+.muted{fill:#59636e;font-size:13px}
+.track,.grid{stroke:#d8dee4;fill:none}.grid{stroke-dasharray:2 4}
+.curve{stroke:#8250df;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
+.dot{fill:#8250df;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards}
+.now{fill:#8250df}
+.ring{fill:none;stroke:#8250df;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.8s 2.2s ease-out infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.curve,.dot,.ring{animation:none}}
+</style>
+<text class="total" x="-3" y="84">52</text>
+<text x="0" y="113">pull requests merged into</text>
+<text x="0" y="133">11 projects I don&#39;t own</text>
+<path class="grid" d="M303.1 32V438"/><text class="muted" x="303.1" y="460" text-anchor="middle">Oct</text>
+<path class="grid" d="M476.3 32V438"/><text class="muted" x="476.3" y="460" text-anchor="middle">Nov</text>
+<path class="grid" d="M643.9 32V438"/><text class="muted" x="643.9" y="460" text-anchor="middle">Dec</text>
+<path class="curve" pathLength="1" d="M236 124.0H263.9V122.2H269.5V120.5H275.1V118.7H275.1V116.9H280.7V115.2H280.7V113.4H286.3V111.6H308.6V109.8H308.6V108.1H308.6V106.3H308.6V104.5H308.6V102.8H308.6V101.0H308.6V99.2H308.6V97.5H308.6V95.7H308.6V93.9H308.6V92.2H308.6V90.4H308.6V88.6H308.6V86.8H308.6V85.1H308.6V83.3H308.6V81.5H308.6V79.8H325.4V78.0H325.4V76.2H414.8V74.5H481.9V72.7H493.1V70.9H521.0V69.2H521.0V67.4H521.0V65.6H521.0V63.8H560.1V62.1H560.1V60.3H565.7V58.5H571.3V56.8H571.3V55.0H571.3V53.2H571.3V51.5H571.3V49.7H593.6V47.9H593.6V46.2H599.2V44.4H610.4V42.6H621.6V40.8H627.2V39.1H638.4V37.3H772.5V35.5H772.5V33.8H794.8V32.0H806"/>
+<circle class="ring" cx="806" cy="32" r="6"/><circle class="now" cx="806" cy="32" r="5"/>
+<text class="name" x="0" y="188">pr-agent</text><text class="muted" x="212" y="188" text-anchor="end">★ 17k</text><path class="track" d="M236 183H806"/><circle class="dot" style="animation-delay:1.01s" cx="493.1" cy="183" r="5.2"/><circle class="dot" style="animation-delay:1.10s" cx="521.0" cy="183" r="6.8"/><text class="count" x="860" y="188" text-anchor="end">4</text>
+<text class="name" x="0" y="218">OpenBot</text><text class="muted" x="212" y="218" text-anchor="end">★ 17k</text><path class="track" d="M236 213H806"/><circle class="dot" style="animation-delay:0.43s" cx="308.6" cy="213" r="12.0"/><circle class="dot" style="animation-delay:0.48s" cx="325.4" cy="213" r="5.2"/><circle class="dot" style="animation-delay:0.98s" cx="481.9" cy="213" r="5.2"/><text class="count" x="860" y="218" text-anchor="end">20</text>
+<text class="name" x="0" y="248">LMCache</text><text class="muted" x="212" y="248" text-anchor="end">★ 13k</text><path class="track" d="M236 243H806"/><circle class="dot" style="animation-delay:0.29s" cx="263.9" cy="243" r="5.2"/><circle class="dot" style="animation-delay:0.76s" cx="414.8" cy="243" r="5.2"/><circle class="dot" style="animation-delay:1.38s" cx="610.4" cy="243" r="5.2"/><text class="count" x="860" y="248" text-anchor="end">3</text>
+<text class="name" x="0" y="278">OpenDots</text><text class="muted" x="212" y="278" text-anchor="end">★ 7.0k</text><path class="track" d="M236 273H806"/><circle class="dot" style="animation-delay:0.48s" cx="325.4" cy="273" r="5.2"/><text class="count" x="860" y="278" text-anchor="end">1</text>
+<text class="name" x="0" y="308">opencode-supermemory</text><text class="muted" x="212" y="308" text-anchor="end">★ 1.7k</text><path class="track" d="M236 303H806"/><circle class="dot" style="animation-delay:0.34s" cx="280.7" cy="303" r="6.1"/><text class="count" x="860" y="308" text-anchor="end">2</text>
+<text class="name" x="0" y="338">company-brain</text><text class="muted" x="212" y="338" text-anchor="end">★ 1.2k</text><path class="track" d="M236 333H806"/><circle class="dot" style="animation-delay:0.32s" cx="275.1" cy="333" r="6.1"/><text class="count" x="860" y="338" text-anchor="end">2</text>
+<text class="name" x="0" y="368">nuphos</text><text class="muted" x="212" y="368" text-anchor="end">★ 1.1k</text><path class="track" d="M236 363H806"/><circle class="dot" style="animation-delay:1.22s" cx="560.1" cy="363" r="6.1"/><circle class="dot" style="animation-delay:1.24s" cx="565.7" cy="363" r="5.2"/><circle class="dot" style="animation-delay:1.26s" cx="571.3" cy="363" r="6.8"/><circle class="dot" style="animation-delay:1.33s" cx="593.6" cy="363" r="6.1"/><circle class="dot" style="animation-delay:1.35s" cx="599.2" cy="363" r="5.2"/><circle class="dot" style="animation-delay:1.42s" cx="621.6" cy="363" r="5.2"/><circle class="dot" style="animation-delay:1.44s" cx="627.2" cy="363" r="5.2"/><circle class="dot" style="animation-delay:1.47s" cx="638.4" cy="363" r="5.2"/><text class="count" x="860" y="368" text-anchor="end">12</text>
+<text class="name" x="0" y="398">llm-d-router</text><text class="muted" x="212" y="398" text-anchor="end">★ 532</text><path class="track" d="M236 393H806"/><circle class="dot" style="animation-delay:1.89s" cx="772.5" cy="393" r="6.1"/><circle class="dot" style="animation-delay:1.96s" cx="794.8" cy="393" r="5.2"/><text class="count" x="860" y="398" text-anchor="end">3</text>
+<text class="name" x="0" y="428">3 more</text><path class="track" d="M236 423H806"/><circle class="dot" style="animation-delay:0.31s" cx="269.5" cy="423" r="5.2"/><circle class="dot" style="animation-delay:0.36s" cx="286.3" cy="423" r="5.2"/><circle class="dot" style="animation-delay:1.26s" cx="571.3" cy="423" r="6.1"/><circle class="dot" style="animation-delay:1.10s" cx="521.0" cy="423" r="5.2"/><text class="count" x="860" y="428" text-anchor="end">5</text>
+<text class="muted" x="806" y="460" text-anchor="middle">Today</text>
+</svg>

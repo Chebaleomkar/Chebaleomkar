@@ -1,17 +1,18 @@
-// Refreshes the generated sections of README.md from public GitHub data.
+// Redraws the profile from public GitHub data: two SVGs (dark, light) and README.md.
 // Usage: GITHUB_TOKEN=... node update.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
 const USER = "Chebaleomkar";
-const MIN_STARS_MERGED = 500;
-const MIN_STARS_REVIEW = 10000;
-const MAX_REVIEW = 5;
+const MAX_LANES = 8;
+const MIN_LANE_STARS = 500;
+const MIN_REVIEW_STARS = 10000;
+const DAY = 86400000;
 
 async function searchPullRequests(filter) {
   const query = `query($q: String!, $after: String) {
     search(query: $q, type: ISSUE, first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
-      nodes { ... on PullRequest { number title url mergedAt repository { nameWithOwner url stargazerCount } } }
+      nodes { ... on PullRequest { number title url mergedAt repository { name nameWithOwner stargazerCount } } }
     }
   }`;
   const q = `author:${USER} -user:${USER} is:pr is:public ${filter}`;
@@ -31,46 +32,140 @@ async function searchPullRequests(filter) {
   return found;
 }
 
-const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n < 10000 ? 1 : 0)}k` : String(n));
-const text = (title) => title.replace(/[\\|<>[\]*_`@]/g, "\\$&");
-const link = (pr) => `[${text(pr.title)}](${pr.url})`;
+const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n < 9950 ? 1 : 0)}k` : String(n));
+const xml = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const markdown = (s) => s.replace(/[\\|<>[\]*_`@]/g, "\\$&");
+const dayOf = (iso) => Date.parse(iso.slice(0, 10));
+const monthDay = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
-function replaceSection(readme, name, body) {
-  const pattern = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
-  if (!pattern.test(readme)) throw new Error(`README.md has no ${name} section`);
-  return readme.replace(pattern, (_, start, end) => `${start}\n${body}\n${end}`);
+/** "[Bugfix][vLLM] Keep x" and "fix(epp): keep x" both read "Keep x". */
+function plainTitle(title) {
+  const plain = title.replace(/^(\s*\[[^\]]*\])+\s*/, "").replace(/^[a-z]+(\([^)]*\))?!?:\s*/, "");
+  return plain.charAt(0).toUpperCase() + plain.slice(1);
 }
 
-const merged = await searchPullRequests("is:merged");
+function groupByProject(merged) {
+  const projects = new Map();
+  for (const pr of merged) {
+    const key = pr.repository.nameWithOwner;
+    if (!projects.has(key)) projects.set(key, { name: pr.repository.name, stars: pr.repository.stargazerCount, prs: [] });
+    projects.get(key).prs.push(pr);
+  }
+  return [...projects.values()].sort((a, b) => b.stars - a.stars);
+}
+
+function drawSvg({ merged, projects, today, theme }) {
+  const lanes = projects.filter((p) => p.stars >= MIN_LANE_STARS).slice(0, MAX_LANES);
+  const rest = projects.filter((p) => !lanes.includes(p));
+  if (rest.length > 0) lanes.push({ name: `${rest.length} more`, prs: rest.flatMap((p) => p.prs) });
+
+  const [left, right, top, laneHeight] = [236, 806, 168, 30];
+  const bottom = top + lanes.length * laneHeight;
+  const start = Math.max(dayOf(merged[0].mergedAt) - 5 * DAY, today - 365 * DAY);
+  const x = (day) => left + ((day - start) / (today - start)) * (right - left);
+  const delay = (px) => `${(0.2 + ((px - left) / (right - left)) * 1.8).toFixed(2)}s`;
+
+  // Running total of merged PRs, on the same time axis as the lanes.
+  const y = (total) => 124 - (total / merged.length) * 92;
+  let total = merged.filter((pr) => dayOf(pr.mergedAt) < start).length;
+  let curve = `M${left} ${y(total).toFixed(1)}`;
+  for (const pr of merged.slice(total)) {
+    total += 1;
+    curve += `H${x(dayOf(pr.mergedAt)).toFixed(1)}V${y(total).toFixed(1)}`;
+  }
+  curve += `H${right}`;
+
+  const rows = lanes.map((lane, i) => {
+    const cy = top + i * laneHeight + laneHeight / 2;
+    const days = new Map();
+    for (const pr of lane.prs) {
+      const day = dayOf(pr.mergedAt);
+      if (day >= start) days.set(day, (days.get(day) ?? 0) + 1);
+    }
+    const dots = [...days].map(([day, count]) => {
+      const cx = x(day).toFixed(1);
+      return `<circle class="dot" style="animation-delay:${delay(cx)}" cx="${cx}" cy="${cy}" r="${Math.min(3 + 2.2 * Math.sqrt(count), 12).toFixed(1)}"/>`;
+    });
+    return `<text class="name" x="0" y="${cy + 5}">${xml(lane.name)}</text>`
+      + (lane.stars ? `<text class="muted" x="${left - 24}" y="${cy + 5}" text-anchor="end">★ ${stars(lane.stars)}</text>` : "")
+      + `<path class="track" d="M${left} ${cy}H${right}"/>${dots.join("")}`
+      + `<text class="count" x="860" y="${cy + 5}" text-anchor="end">${lane.prs.length}</text>`;
+  });
+
+  const months = [];
+  const first = new Date(start);
+  for (let m = 1; ; m += 1) {
+    const month = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + m, 1);
+    if (month > today) break;
+    if (right - x(month) < 60) continue;
+    months.push(`<path class="grid" d="M${x(month).toFixed(1)} 32V${bottom}"/><text class="muted" x="${x(month).toFixed(1)}" y="${bottom + 22}" text-anchor="middle">${new Date(month).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}</text>`);
+  }
+
+  const c = theme === "dark"
+    ? { ink: "#f0f6fc", muted: "#9198a1", line: "#2f353d", accent: "#ab7df8" }
+    : { ink: "#1f2328", muted: "#59636e", line: "#d8dee4", accent: "#8250df" };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 ${bottom + 30}" width="860" height="${bottom + 30}" role="img">
+<title>${merged.length} pull requests merged into ${projects.length} projects</title>
+<style>
+text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:${c.ink}}
+.total{font-size:76px;font-weight:700;letter-spacing:-3px}
+.name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
+.muted{fill:${c.muted};font-size:13px}
+.track,.grid{stroke:${c.line};fill:none}.grid{stroke-dasharray:2 4}
+.curve{stroke:${c.accent};stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
+.dot{fill:${c.accent};transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards}
+.now{fill:${c.accent}}
+.ring{fill:none;stroke:${c.accent};stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.8s 2.2s ease-out infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.curve,.dot,.ring{animation:none}}
+</style>
+<text class="total" x="-3" y="84">${merged.length}</text>
+<text x="0" y="113">pull requests merged into</text>
+<text x="0" y="133">${projects.length} projects I don&#39;t own</text>
+${months.join("\n")}
+<path class="curve" pathLength="1" d="${curve}"/>
+<circle class="ring" cx="${right}" cy="${y(merged.length)}" r="6"/><circle class="now" cx="${right}" cy="${y(merged.length)}" r="5"/>
+${rows.join("\n")}
+<text class="muted" x="${right}" y="${bottom + 22}" text-anchor="middle">Today</text>
+</svg>
+`;
+}
+
+const merged = (await searchPullRequests("is:merged")).sort((a, b) => a.mergedAt.localeCompare(b.mergedAt));
 const open = await searchPullRequests("is:open draft:false sort:created-desc");
-if (merged.length === 0) throw new Error("no merged pull requests found; keeping the current README");
+if (merged.length === 0) throw new Error("no merged pull requests found; keeping the current profile");
 
-const projects = new Map();
-for (const pr of merged.sort((a, b) => b.mergedAt.localeCompare(a.mergedAt))) {
-  const name = pr.repository.nameWithOwner;
-  if (!projects.has(name)) projects.set(name, { ...pr.repository, latest: pr, count: 0 });
-  projects.get(name).count += 1;
-}
-const all = [...projects.values()].sort((a, b) => b.stargazerCount - a.stargazerCount);
-const shown = all.filter((project) => project.stargazerCount >= MIN_STARS_MERGED);
-const hidden = all.length - shown.length;
-const allMerged = `https://github.com/search?q=${encodeURIComponent(`author:${USER} -user:${USER} is:pr is:merged`)}&type=pullrequests`;
+const projects = groupByProject(merged);
+const today = dayOf(new Date().toISOString());
+for (const theme of ["dark", "light"]) writeFileSync(`merged-${theme}.svg`, drawSvg({ merged, projects, today, theme }));
 
-const table = [
-  "| Project | Stars | Merged PRs | Latest |",
-  "| --- | ---: | ---: | --- |",
-  ...shown.map((p) => `| [${p.nameWithOwner}](${p.url}) | ${stars(p.stargazerCount)} | ${p.count} | ${link(p.latest)} |`),
-  "",
-  `[See all ${merged.length} merged PRs](${allMerged})${hidden > 0 ? `, including ${hidden} smaller project${hidden === 1 ? "" : "s"}` : ""}.`,
-].join("\n");
+// The newest merged PR of each of the four most recently active projects.
+const latest = [...new Map(merged.map((pr) => [pr.repository.nameWithOwner, pr])).values()]
+  .filter((pr) => pr.repository.stargazerCount >= MIN_LANE_STARS)
+  .sort((a, b) => b.mergedAt.localeCompare(a.mergedAt))
+  .slice(0, 4)
+  .map((pr) => `- **${pr.repository.name}** · [${markdown(plainTitle(pr.title))}](${pr.url}) · ${monthDay(pr.mergedAt)}`);
 const review = open
-  .filter((pr) => pr.repository.stargazerCount >= MIN_STARS_REVIEW)
-  .slice(0, MAX_REVIEW)
-  .map((pr) => `- [${pr.repository.nameWithOwner} #${pr.number}](${pr.url}): ${text(pr.title)}`)
-  .join("\n");
+  .filter((pr) => pr.repository.stargazerCount >= MIN_REVIEW_STARS)
+  .slice(0, 5)
+  .map((pr) => `[${pr.repository.name} #${pr.number}](${pr.url})`);
 
-let readme = readFileSync("README.md", "utf8");
-readme = replaceSection(readme, "summary", `**[${merged.length} pull requests merged](${allMerged}) into ${all.length} open-source projects I don't own.**`);
-readme = replaceSection(readme, "merged", table);
-readme = replaceSection(readme, "review", review || "Nothing open right now.");
-writeFileSync("README.md", readme);
+const all = `https://github.com/search?q=${encodeURIComponent(`author:${USER} -user:${USER} is:pr is:merged`)}&type=pullrequests`;
+const body = `<a href="${all.replace("&", "&amp;")}">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="merged-dark.svg">
+<img src="merged-light.svg" width="100%" alt="${merged.length} pull requests merged into ${projects.length} projects I don't own, by project and date">
+</picture>
+</a>
+
+**Latest merged**
+
+${latest.join("\n")}
+${review.length > 0 ? `\n**In review:** ${review.join(" · ")}\n` : ""}`;
+
+const readme = readFileSync("README.md", "utf8");
+const section = /(<!-- profile:start -->)[\s\S]*(<!-- profile:end -->)/;
+if (!section.test(readme)) throw new Error("README.md has no profile section");
+writeFileSync("README.md", readme.replace(section, (_, start, end) => `${start}\n${body}${end}`));

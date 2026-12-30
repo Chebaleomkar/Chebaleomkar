@@ -517,7 +517,7 @@
   },
   {
    "repo": "vllm-project/vllm",
-   "stars": 99886,
+   "stars": 99888,
    "number": 68133,
    "title": "Keep prefill stats consistent after recovered KV load failure",
    "url": "https://github.com/vllm-project/vllm/pull/68133",

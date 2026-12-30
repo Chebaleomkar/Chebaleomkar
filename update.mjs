@@ -5,7 +5,7 @@
 // therefore cut into one strip per project, and README.md links each strip.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-import { ROW, TOP, WIDTH, dayOf, drawGraph, xml } from "./site/graph.mjs";
+import { LOOP, ROW, TOP, WIDTH, dayOf, drawGraph, xml } from "./site/graph.mjs";
 
 const USER = "Chebaleomkar";
 const PAGE = "https://chebaleomkar.github.io/Chebaleomkar/";
@@ -63,17 +63,17 @@ text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica
 .track,.grid{stroke:${line};fill:none}.grid{stroke-dasharray:2 4}
 .area{fill:url(#fade);animation:show 1.4s 1.2s ease-out backwards}
 .curve{stroke:${accent};stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
-.glint{stroke:${ink};stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:.05 2;stroke-dashoffset:.06;filter:drop-shadow(0 0 3px ${accent}) drop-shadow(0 0 9px ${accent});animation:glint 4s 2.4s linear infinite}
-.dot{fill:${accent};transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 4s ease-out infinite}
+.glint{stroke:${ink};stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:.05 2;stroke-dashoffset:.06;filter:drop-shadow(0 0 3px ${accent}) drop-shadow(0 0 9px ${accent})}
+.tally text,.total{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.total{animation:show .3s 2s backwards}
+.dot{fill:${accent};transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave ${LOOP}s ease-out infinite}
 .now{fill:${accent}}
-.ring{fill:none;stroke:${accent};stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 4s 5.6s ease-out infinite}
+.ring{fill:none;stroke:${accent};stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring ${LOOP}s ease-out infinite}
 @keyframes show{from{opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{transform:scale(0)}}
 @keyframes wave{0%,18%,to{transform:none}5%{transform:scale(1.25);fill:${ink}}}
-@keyframes glint{from{stroke-dashoffset:.06}85%,to{stroke-dashoffset:-1.01}}
 @keyframes ring{from{transform:scale(.5);opacity:.9}60%,to{transform:scale(2.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.glint,.counter{display:none}.total{opacity:1!important}}
 `;
 const themes = {
   dark: { ink: "#f0f6fc", muted: "#9198a1", line: "#2f353d", accent: "#ab7df8" },
@@ -88,8 +88,8 @@ const today = dayOf(new Date().toISOString());
 const graph = drawGraph(merged, today);
 const strips = [
   {
-    name: "line", link: PAGE, alt: "Merged pull requests over time", y: 0, height: TOP,
-    svg: graph.curve,
+    name: "line", link: PAGE, alt: `Line chart: ${merged.length} pull requests merged into open-source projects over time`, y: 0, height: TOP,
+    svg: graph.axis + graph.curve,
   },
   ...graph.rows.map((row, i) => ({
     name: `project-${i + 1}`,
@@ -99,7 +99,6 @@ const strips = [
     height: ROW,
     svg: row.svg,
   })),
-  { name: "dates", link: PAGE, alt: "", y: graph.bottom, height: 28, svg: "" },
 ];
 
 rmSync("graph", { recursive: true, force: true });
@@ -125,7 +124,9 @@ const review = open
   .slice(-5)
   .reverse()
   .map((pr) => `[${shortName(pr)} #${pr.number}](${pr.url})`);
-const body = `<p>${picture}</p>
+const body = `## Open-source contributions
+
+<p>${picture}</p>
 
 **Latest merged**
 

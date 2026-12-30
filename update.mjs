@@ -59,7 +59,6 @@ const monthDay = (date) => new Date(date).toLocaleDateString("en-US", { month: "
 
 const style = ({ ink, muted, line, accent }) => `
 text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:${ink}}
-.total{font-size:84px;font-weight:700;letter-spacing:-3px}
 .name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
 .muted{fill:${muted};font-size:13px}
 .track,.grid{stroke:${line};fill:none}.grid{stroke-dasharray:2 4}
@@ -88,11 +87,10 @@ if (merged.length === 0) throw new Error("no merged pull requests found; keeping
 
 const today = dayOf(new Date().toISOString());
 const graph = drawGraph(merged, today);
-const summary = `${merged.length} pull requests merged into ${graph.projects.length} projects I don't own`;
 const strips = [
   {
-    name: "total", link: PAGE, alt: summary, y: 0, height: TOP,
-    svg: `<text class="total" x="-4" y="84">${merged.length}</text><text x="0" y="114">pull requests merged into</text><text x="0" y="134">${graph.projects.length} projects I don&#39;t own</text>${graph.curve}`,
+    name: "line", link: PAGE, alt: "Merged pull requests over time", y: 0, height: TOP,
+    svg: graph.curve,
   },
   ...graph.rows.map((row, i) => ({
     name: `project-${i + 1}`,

@@ -4,12 +4,13 @@ const MAX_ROWS = 8;
 const MIN_STARS = 500;
 
 export const WIDTH = 860;
-export const TOP = 168;
+export const TOP = 156;
 export const ROW = 30;
 const LEFT = 236;
 const RIGHT = 806;
-const CURVE_TOP = 28;
-const CURVE_BOTTOM = 138;
+const CURVE_RIGHT = 844;
+const CURVE_TOP = 22;
+const CURVE_BOTTOM = 132;
 
 export const dayOf = (iso) => Date.parse(iso.slice(0, 10));
 export const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n < 9950 ? 1 : 0)}k` : String(n));
@@ -61,7 +62,7 @@ export function drawGraph(merged, today) {
   const totals = new Map([[start, 0]]);
   merged.forEach((pr, i) => totals.set(Math.max(dayOf(pr.date), start), i + 1));
   totals.set(today, merged.length);
-  const curve = smoothPath([...totals].map(([day, total]) => [x(day), y(total)]));
+  const curve = smoothPath([...totals].map(([day, total]) => [((day - start) / (today - start)) * CURVE_RIGHT, y(total)]));
 
   let months = "";
   for (let from = start; from < today; ) {
@@ -69,7 +70,7 @@ export function drawGraph(merged, today) {
     const next = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1);
     const to = Math.min(next, today + DAY);
     const [a, b] = [x(from), Math.min(x(to), RIGHT)];
-    if (from > start) months += `<path class="grid" d="M${a.toFixed(1)} 14V${bottom}"/>`;
+    if (from > start) months += `<path class="grid" d="M${a.toFixed(1)} ${TOP}V${bottom}"/>`;
     if (b - a >= 34) {
       const middle = ((a + b) / 2).toFixed(1);
       months += `<text class="muted" x="${middle}" y="${bottom + 20}" text-anchor="middle">${monthName(from)}</text>`;
@@ -81,9 +82,9 @@ export function drawGraph(merged, today) {
     projects,
     bottom,
     months,
-    curve: `<path class="area" d="${curve}V${CURVE_BOTTOM}H${LEFT}Z"/><path class="track" d="M${LEFT} ${CURVE_BOTTOM}H${RIGHT}"/>`
+    curve: `<path class="area" d="${curve}V${CURVE_BOTTOM}H0Z"/><path class="track" d="M0 ${CURVE_BOTTOM}H${CURVE_RIGHT}"/>`
       + `<path class="curve" pathLength="1" d="${curve}"/><path class="glint" pathLength="1" d="${curve}"/>`
-      + `<circle class="ring" cx="${RIGHT}" cy="${CURVE_TOP}" r="6"/><circle class="now" cx="${RIGHT}" cy="${CURVE_TOP}" r="5"/>`,
+      + `<circle class="ring" cx="${CURVE_RIGHT}" cy="${CURVE_TOP}" r="6"/><circle class="now" cx="${CURVE_RIGHT}" cy="${CURVE_TOP}" r="5"/>`,
     rows: rows.map((row, i) => {
       const cy = TOP + i * ROW + ROW / 2;
       const days = new Map();

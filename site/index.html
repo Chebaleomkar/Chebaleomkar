@@ -16,7 +16,6 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .who{color:var(--muted);text-decoration:none}.who:hover{color:var(--ink);text-decoration:underline}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.025em;font-weight:700;margin:12px 0 32px;max-width:18em;text-wrap:balance}
-h1 span{color:var(--muted)}
 .scroll{overflow-x:auto;overflow-y:hidden}
 svg{display:block;width:100%;min-width:640px;height:auto;overflow:visible}
 svg text{font-size:14px;fill:var(--ink)}
@@ -55,10 +54,10 @@ h2{font-size:14px;font-weight:600;color:var(--muted);margin:32px 0 4px}
 <body>
 <main>
 <a class="who" href="https://github.com/Chebaleomkar">Omkar Chebale on GitHub</a>
-<h1 id="headline">Pull requests in projects I don't own</h1>
+<h1>Open-source contributions</h1>
 <div class="scroll" id="graph"></div>
 <nav id="filters" aria-label="Filter pull requests">
-<button data-state="merged"></button><button data-state="open"></button>
+<button data-state="merged">Merged</button><button data-state="open">In review</button>
 <select aria-label="Project"></select>
 </nav>
 <p id="note" aria-live="polite"></p>
@@ -83,8 +82,6 @@ const params = new URLSearchParams(location.search);
 const view = { state: params.get("state") === "open" ? "open" : "merged", project: params.get("project") ?? "", date: params.get("date") ?? "" };
 const known = new Set([...data.merged, ...data.open].map((pr) => pr.repo));
 if (!known.has(view.project)) view.project = "";
-
-$("#headline").replaceChildren(`${data.merged.length} pull requests merged into ${graph.projects.length} projects I don't own. `, el("span", { textContent: `${data.open.length} more in review.` }));
 
 $("#graph").innerHTML = `<svg viewBox="0 0 ${WIDTH} ${graph.bottom + 28}" role="group" aria-label="Merged pull requests by project and date">
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".38"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient>
@@ -141,9 +138,7 @@ function show(change, scroll = false) {
   hideTip();
   const inProject = (pr) => !view.project || pr.repo === view.project;
   for (const button of document.querySelectorAll("nav button")) {
-    const { state } = button.dataset;
-    button.textContent = `${data[state].filter(inProject).length} ${state === "open" ? "in review" : "merged"}`;
-    button.setAttribute("aria-pressed", String(state === view.state));
+    button.setAttribute("aria-pressed", String(button.dataset.state === view.state));
   }
   select.value = view.project;
   for (const node of document.querySelectorAll(".row")) node.classList.toggle("off", Boolean(view.project) && rowOf(node).repo !== view.project);

@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 338 860 30" width="860" height="30"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 318 860 30" width="860" height="30"><style>
 text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#f0f6fc}
 .total{font-size:84px;font-weight:700;letter-spacing:-3px}
 .name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
-.muted{fill:#9198a1;font-size:13px}.gain{fill:#ab7df8;font-size:13px;font-weight:600}
+.muted{fill:#9198a1;font-size:13px}
 .track,.grid{stroke:#2f353d;fill:none}.grid{stroke-dasharray:2 4}
 .area{fill:url(#fade);animation:show 1.4s 1.2s ease-out backwards}
 .curve{stroke:#ab7df8;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
-.glint{stroke:#f0f6fc;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:.03 2;stroke-dashoffset:.04;animation:glint 7s 3s linear infinite}
-.dot{fill:#ab7df8;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 7s ease-out infinite}
+.glint{stroke:#f0f6fc;stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:.05 2;stroke-dashoffset:.06;filter:drop-shadow(0 0 3px #ab7df8) drop-shadow(0 0 9px #ab7df8);animation:glint 4s 2.4s linear infinite}
+.dot{fill:#ab7df8;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 4s ease-out infinite}
 .now{fill:#ab7df8}
-.ring{fill:none;stroke:#ab7df8;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.8s 2.2s ease-out infinite}
+.ring{fill:none;stroke:#ab7df8;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 4s 5.6s ease-out infinite}
 @keyframes show{from{opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{transform:scale(0)}}
-@keyframes wave{0%,10%,to{transform:none}3%{transform:scale(1.25);fill:#f0f6fc}}
-@keyframes glint{from{stroke-dashoffset:.04}36%,to{stroke-dashoffset:-1.01}}
-@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes wave{0%,18%,to{transform:none}5%{transform:scale(1.25);fill:#f0f6fc}}
+@keyframes glint{from{stroke-dashoffset:.06}85%,to{stroke-dashoffset:-1.01}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}60%,to{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ab7df8" stop-opacity=".38"/><stop offset="1" stop-color="#ab7df8" stop-opacity="0"/></linearGradient><text class="muted" x="269.5" y="478" text-anchor="middle">Sep</text><path class="grid" d="M303.1 34V458"/><text class="muted" x="389.7" y="478" text-anchor="middle">Oct</text><path class="grid" d="M476.3 34V458"/><text class="muted" x="560.1" y="478" text-anchor="middle">Nov</text><path class="grid" d="M643.9 34V458"/><text class="muted" x="725.0" y="478" text-anchor="middle">Dec</text><text class="name" x="0" y="358">company-brain</text><text class="muted" x="212" y="358" text-anchor="end">★ 1.2k</text><path class="track" d="M236 353H806"/><circle class="dot" data-date="2026-09-26" style="animation-delay:0.32s,3.17s" cx="275.1" cy="353" r="6.1"/><text class="count" x="860" y="358" text-anchor="end">2</text></svg>
+</style><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ab7df8" stop-opacity=".38"/><stop offset="1" stop-color="#ab7df8" stop-opacity="0"/></linearGradient><text class="muted" x="269.5" y="458" text-anchor="middle">Sep</text><path class="grid" d="M303.1 14V438"/><text class="muted" x="389.7" y="458" text-anchor="middle">Oct</text><path class="grid" d="M476.3 14V438"/><text class="muted" x="560.1" y="458" text-anchor="middle">Nov</text><path class="grid" d="M643.9 14V438"/><text class="muted" x="725.0" y="458" text-anchor="middle">Dec</text><text class="name" x="0" y="338">company-brain</text><text class="muted" x="212" y="338" text-anchor="end">★ 1.2k</text><path class="track" d="M236 333H806"/><circle class="dot" data-date="2026-09-26" style="animation-delay:0.32s,2.63s" cx="275.1" cy="333" r="6.1"/><text class="count" x="860" y="338" text-anchor="end">2</text></svg>

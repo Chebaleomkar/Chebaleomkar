@@ -4,12 +4,12 @@ const MAX_ROWS = 8;
 const MIN_STARS = 500;
 
 export const WIDTH = 860;
-export const TOP = 188;
+export const TOP = 168;
 export const ROW = 30;
 const LEFT = 236;
 const RIGHT = 806;
-const CURVE_TOP = 48;
-const CURVE_BOTTOM = 158;
+const CURVE_TOP = 28;
+const CURVE_BOTTOM = 138;
 
 export const dayOf = (iso) => Date.parse(iso.slice(0, 10));
 export const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n < 9950 ? 1 : 0)}k` : String(n));
@@ -55,7 +55,7 @@ export function drawGraph(merged, today) {
   const y = (total) => CURVE_BOTTOM - (total / merged.length) * (CURVE_BOTTOM - CURVE_TOP);
   const timing = (px) => {
     const share = (px - LEFT) / (RIGHT - LEFT);
-    return `animation-delay:${(0.2 + share * 1.8).toFixed(2)}s,${(3 + share * 2.5).toFixed(2)}s`;
+    return `animation-delay:${(0.2 + share * 1.8).toFixed(2)}s,${(2.4 + share * 3.4).toFixed(2)}s`;
   };
 
   const totals = new Map([[start, 0]]);
@@ -64,18 +64,15 @@ export function drawGraph(merged, today) {
   const curve = smoothPath([...totals].map(([day, total]) => [x(day), y(total)]));
 
   let months = "";
-  let monthTotals = "";
   for (let from = start; from < today; ) {
     const date = new Date(from);
     const next = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1);
     const to = Math.min(next, today + DAY);
-    const count = merged.filter((pr) => dayOf(pr.date) >= from && dayOf(pr.date) < to).length;
     const [a, b] = [x(from), Math.min(x(to), RIGHT)];
-    if (from > start) months += `<path class="grid" d="M${a.toFixed(1)} 34V${bottom}"/>`;
+    if (from > start) months += `<path class="grid" d="M${a.toFixed(1)} 14V${bottom}"/>`;
     if (b - a >= 34) {
       const middle = ((a + b) / 2).toFixed(1);
       months += `<text class="muted" x="${middle}" y="${bottom + 20}" text-anchor="middle">${monthName(from)}</text>`;
-      monthTotals += `<text class="gain" x="${middle}" y="22" text-anchor="middle">+${count}</text>`;
     }
     from = next;
   }
@@ -84,7 +81,7 @@ export function drawGraph(merged, today) {
     projects,
     bottom,
     months,
-    curve: `<path class="area" d="${curve}V${CURVE_BOTTOM}H${LEFT}Z"/><path class="track" d="M${LEFT} ${CURVE_BOTTOM}H${RIGHT}"/>${monthTotals}`
+    curve: `<path class="area" d="${curve}V${CURVE_BOTTOM}H${LEFT}Z"/><path class="track" d="M${LEFT} ${CURVE_BOTTOM}H${RIGHT}"/>`
       + `<path class="curve" pathLength="1" d="${curve}"/><path class="glint" pathLength="1" d="${curve}"/>`
       + `<circle class="ring" cx="${RIGHT}" cy="${CURVE_TOP}" r="6"/><circle class="now" cx="${RIGHT}" cy="${CURVE_TOP}" r="5"/>`,
     rows: rows.map((row, i) => {

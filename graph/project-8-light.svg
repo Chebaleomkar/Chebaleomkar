@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 398 860 30" width="860" height="30"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 378 860 30" width="860" height="30"><style>
 text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1f2328}
 .total{font-size:84px;font-weight:700;letter-spacing:-3px}
 .name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
-.muted{fill:#59636e;font-size:13px}.gain{fill:#8250df;font-size:13px;font-weight:600}
+.muted{fill:#59636e;font-size:13px}
 .track,.grid{stroke:#d8dee4;fill:none}.grid{stroke-dasharray:2 4}
 .area{fill:url(#fade);animation:show 1.4s 1.2s ease-out backwards}
 .curve{stroke:#8250df;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
-.glint{stroke:#1f2328;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:.03 2;stroke-dashoffset:.04;animation:glint 7s 3s linear infinite}
-.dot{fill:#8250df;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 7s ease-out infinite}
+.glint{stroke:#1f2328;stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:.05 2;stroke-dashoffset:.06;filter:drop-shadow(0 0 3px #8250df) drop-shadow(0 0 9px #8250df);animation:glint 4s 2.4s linear infinite}
+.dot{fill:#8250df;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 4s ease-out infinite}
 .now{fill:#8250df}
-.ring{fill:none;stroke:#8250df;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.8s 2.2s ease-out infinite}
+.ring{fill:none;stroke:#8250df;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 4s 5.6s ease-out infinite}
 @keyframes show{from{opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{transform:scale(0)}}
-@keyframes wave{0%,10%,to{transform:none}3%{transform:scale(1.25);fill:#1f2328}}
-@keyframes glint{from{stroke-dashoffset:.04}36%,to{stroke-dashoffset:-1.01}}
-@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes wave{0%,18%,to{transform:none}5%{transform:scale(1.25);fill:#1f2328}}
+@keyframes glint{from{stroke-dashoffset:.06}85%,to{stroke-dashoffset:-1.01}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}60%,to{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8250df" stop-opacity=".38"/><stop offset="1" stop-color="#8250df" stop-opacity="0"/></linearGradient><text class="muted" x="269.5" y="478" text-anchor="middle">Sep</text><path class="grid" d="M303.1 34V458"/><text class="muted" x="389.7" y="478" text-anchor="middle">Oct</text><path class="grid" d="M476.3 34V458"/><text class="muted" x="560.1" y="478" text-anchor="middle">Nov</text><path class="grid" d="M643.9 34V458"/><text class="muted" x="725.0" y="478" text-anchor="middle">Dec</text><text class="name" x="0" y="418">llm-d-router</text><text class="muted" x="212" y="418" text-anchor="end">★ 532</text><path class="track" d="M236 413H806"/><circle class="dot" data-date="2026-12-24" style="animation-delay:1.89s,5.35s" cx="772.5" cy="413" r="6.1"/><circle class="dot" data-date="2026-12-28" style="animation-delay:1.96s,5.45s" cx="794.8" cy="413" r="5.2"/><text class="count" x="860" y="418" text-anchor="end">3</text></svg>
+</style><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8250df" stop-opacity=".38"/><stop offset="1" stop-color="#8250df" stop-opacity="0"/></linearGradient><text class="muted" x="269.5" y="458" text-anchor="middle">Sep</text><path class="grid" d="M303.1 14V438"/><text class="muted" x="389.7" y="458" text-anchor="middle">Oct</text><path class="grid" d="M476.3 14V438"/><text class="muted" x="560.1" y="458" text-anchor="middle">Nov</text><path class="grid" d="M643.9 14V438"/><text class="muted" x="725.0" y="458" text-anchor="middle">Dec</text><text class="name" x="0" y="398">llm-d-router</text><text class="muted" x="212" y="398" text-anchor="end">★ 532</text><path class="track" d="M236 393H806"/><circle class="dot" data-date="2026-12-24" style="animation-delay:1.89s,5.60s" cx="772.5" cy="393" r="6.1"/><circle class="dot" data-date="2026-12-28" style="animation-delay:1.96s,5.73s" cx="794.8" cy="393" r="5.2"/><text class="count" x="860" y="398" text-anchor="end">3</text></svg>

@@ -61,20 +61,20 @@ const style = ({ ink, muted, line, accent }) => `
 text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:${ink}}
 .total{font-size:84px;font-weight:700;letter-spacing:-3px}
 .name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
-.muted{fill:${muted};font-size:13px}.gain{fill:${accent};font-size:13px;font-weight:600}
+.muted{fill:${muted};font-size:13px}
 .track,.grid{stroke:${line};fill:none}.grid{stroke-dasharray:2 4}
 .area{fill:url(#fade);animation:show 1.4s 1.2s ease-out backwards}
 .curve{stroke:${accent};stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
-.glint{stroke:${ink};stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:.03 2;stroke-dashoffset:.04;animation:glint 7s 3s linear infinite}
-.dot{fill:${accent};transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 7s ease-out infinite}
+.glint{stroke:${ink};stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:.05 2;stroke-dashoffset:.06;filter:drop-shadow(0 0 3px ${accent}) drop-shadow(0 0 9px ${accent});animation:glint 4s 2.4s linear infinite}
+.dot{fill:${accent};transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 4s ease-out infinite}
 .now{fill:${accent}}
-.ring{fill:none;stroke:${accent};stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.8s 2.2s ease-out infinite}
+.ring{fill:none;stroke:${accent};stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 4s 5.6s ease-out infinite}
 @keyframes show{from{opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{transform:scale(0)}}
-@keyframes wave{0%,10%,to{transform:none}3%{transform:scale(1.25);fill:${ink}}}
-@keyframes glint{from{stroke-dashoffset:.04}36%,to{stroke-dashoffset:-1.01}}
-@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes wave{0%,18%,to{transform:none}5%{transform:scale(1.25);fill:${ink}}}
+@keyframes glint{from{stroke-dashoffset:.06}85%,to{stroke-dashoffset:-1.01}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}60%,to{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 `;
 const themes = {
@@ -92,7 +92,7 @@ const summary = `${merged.length} pull requests merged into ${graph.projects.len
 const strips = [
   {
     name: "total", link: PAGE, alt: summary, y: 0, height: TOP,
-    svg: `<text class="total" x="-4" y="96">${merged.length}</text><text x="0" y="128">pull requests merged into</text><text x="0" y="148">${graph.projects.length} projects I don&#39;t own</text>${graph.curve}`,
+    svg: `<text class="total" x="-4" y="84">${merged.length}</text><text x="0" y="114">pull requests merged into</text><text x="0" y="134">${graph.projects.length} projects I don&#39;t own</text>${graph.curve}`,
   },
   ...graph.rows.map((row, i) => ({
     name: `project-${i + 1}`,

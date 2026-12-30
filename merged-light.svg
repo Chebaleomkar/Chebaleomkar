@@ -34,4 +34,3 @@ text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica
 <text class="name" x="0" y="428">3 more</text><path class="track" d="M236 423H806"/><circle class="dot" style="animation-delay:0.31s" cx="269.5" cy="423" r="5.2"/><circle class="dot" style="animation-delay:0.36s" cx="286.3" cy="423" r="5.2"/><circle class="dot" style="animation-delay:1.26s" cx="571.3" cy="423" r="6.1"/><circle class="dot" style="animation-delay:1.10s" cx="521.0" cy="423" r="5.2"/><text class="count" x="860" y="428" text-anchor="end">5</text>
 <text class="muted" x="806" y="460" text-anchor="middle">Today</text>
 </svg>
-<!-- stale -->

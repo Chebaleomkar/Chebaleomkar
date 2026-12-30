@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 378 860 30" width="860" height="30"><style>
+text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#f0f6fc}
+.total{font-size:76px;font-weight:700;letter-spacing:-3px}
+.name,.count{font-weight:600}.count{font-variant-numeric:tabular-nums}
+.muted{fill:#9198a1;font-size:13px}
+.track,.grid{stroke:#2f353d;fill:none}.grid{stroke-dasharray:2 4}
+.curve{stroke:#ab7df8;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-dasharray:1;animation:draw 2s .2s cubic-bezier(.4,0,.6,1) backwards}
+.glint{stroke:#f0f6fc;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:.03 2;stroke-dashoffset:.04;animation:glint 7s 3s linear infinite}
+.dot{fill:#ab7df8;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards,wave 7s ease-out infinite}
+.now{fill:#ab7df8}
+.ring{fill:none;stroke:#ab7df8;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.8s 2.2s ease-out infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes wave{0%,10%,to{transform:none}3%{transform:scale(1.25);fill:#f0f6fc}}
+@keyframes glint{from{stroke-dashoffset:.04}36%,to{stroke-dashoffset:-1.01}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.curve,.dot,.ring,.glint{animation:none}}
+</style>
+<path class="grid" d="M303.1 32V438"/><text class="muted" x="303.1" y="460" text-anchor="middle">Oct</text>
+<path class="grid" d="M476.3 32V438"/><text class="muted" x="476.3" y="460" text-anchor="middle">Nov</text>
+<path class="grid" d="M643.9 32V438"/><text class="muted" x="643.9" y="460" text-anchor="middle">Dec</text>
+<text class="name" x="0" y="398">llm-d-router</text><text class="muted" x="212" y="398" text-anchor="end">★ 532</text><path class="track" d="M236 393H806"/><circle class="dot" style="animation-delay:1.89s,5.35s" cx="772.5" cy="393" r="6.1"/><circle class="dot" style="animation-delay:1.96s,5.45s" cx="794.8" cy="393" r="5.2"/><text class="count" x="860" y="398" text-anchor="end">3</text>
+</svg>

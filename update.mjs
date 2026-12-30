@@ -10,7 +10,6 @@ import { ROW, TOP, WIDTH, dayOf, drawGraph, xml } from "./site/graph.mjs";
 const USER = "Chebaleomkar";
 const PAGE = "https://chebaleomkar.github.io/Chebaleomkar/";
 const IGNORED = ["pixeldust-in/frontend-hiring-assignment"];
-const MIN_LATEST_STARS = 500;
 const MIN_REVIEW_STARS = 10000;
 
 async function searchPullRequests(filter) {
@@ -117,10 +116,9 @@ const picture = strips
   .map(({ name, link, alt }) => `<a href="${xml(link)}"><picture><source media="(prefers-color-scheme: dark)" srcset="graph/${name}-dark.svg"><img src="graph/${name}-light.svg" width="100%" align="top" alt="${xml(alt)}"></picture></a>`)
   .join("");
 // The newest merged PR of each of the four most recently active projects.
-const latest = [...new Map(merged.map((pr) => [pr.repo, pr])).values()]
-  .filter((pr) => pr.stars >= MIN_LATEST_STARS)
-  .sort((a, b) => b.date.localeCompare(a.date))
+const latest = graph.projects
   .slice(0, 4)
+  .map((project) => project.prs.at(-1))
   .map((pr) => `- **${shortName(pr)}** · [${markdown(pr.title)}](${pr.url}) · ${monthDay(pr.date)}`);
 const review = open
   .filter((pr) => pr.stars >= MIN_REVIEW_STARS)

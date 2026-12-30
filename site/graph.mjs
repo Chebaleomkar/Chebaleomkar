@@ -1,7 +1,7 @@
 // Turns merged pull requests into the graph. Used by update.mjs (profile) and by the page.
 const DAY = 86400000;
-const MAX_ROWS = 8;
-const MIN_STARS = 500;
+const MAX_ROWS = 10;
+const MIN_SHOWN_STARS = 100;
 
 export const WIDTH = 860;
 export const TOP = 156;
@@ -17,13 +17,14 @@ export const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n < 9950 ? 1 : 0)
 export const xml = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const monthName = (time) => new Date(time).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
 
+/** Most recently merged project first. `merged` must be sorted by date. */
 export function groupByProject(merged) {
   const projects = new Map();
-  for (const pr of merged) {
+  for (const pr of merged.toReversed()) {
     if (!projects.has(pr.repo)) projects.set(pr.repo, { repo: pr.repo, name: pr.repo.split("/")[1], stars: pr.stars, prs: [] });
-    projects.get(pr.repo).prs.push(pr);
+    projects.get(pr.repo).prs.unshift(pr);
   }
-  return [...projects.values()].sort((a, b) => b.stars - a.stars);
+  return [...projects.values()];
 }
 
 /** Smooth path through points with rising x and y totals. Monotone, so the line never dips. */
@@ -46,7 +47,7 @@ function smoothPath(points) {
 /** `merged` must be sorted by date. Returns SVG fragments that share one coordinate system. */
 export function drawGraph(merged, today) {
   const projects = groupByProject(merged);
-  const rows = projects.filter((p) => p.stars >= MIN_STARS).slice(0, MAX_ROWS);
+  const rows = projects.slice(0, MAX_ROWS);
   const rest = projects.filter((p) => !rows.includes(p));
   if (rest.length > 0) rows.push({ name: `${rest.length} more`, prs: rest.flatMap((p) => p.prs) });
   const bottom = TOP + rows.length * ROW;
@@ -98,7 +99,7 @@ export function drawGraph(merged, today) {
         name: row.name,
         count: row.prs.length,
         svg: `<text class="name" x="0" y="${cy + 5}">${xml(row.name)}</text>`
-          + (row.stars ? `<text class="muted" x="${LEFT - 24}" y="${cy + 5}" text-anchor="end">★ ${stars(row.stars)}</text>` : "")
+          + (row.stars >= MIN_SHOWN_STARS ? `<text class="muted" x="${LEFT - 24}" y="${cy + 5}" text-anchor="end">★ ${stars(row.stars)}</text>` : "")
           + `<path class="track" d="M${LEFT} ${cy}H${RIGHT}"/>${dots.join("")}`
           + `<text class="count" x="${WIDTH}" y="${cy + 5}" text-anchor="end">${row.prs.length}</text>`,
       };

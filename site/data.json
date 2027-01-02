@@ -1,5 +1,5 @@
 {
- "today": "2027-01-01",
+ "today": "2027-01-02",
  "merged": [
   {
    "repo": "LMCache/LMCache",
@@ -19,7 +19,7 @@
   },
   {
    "repo": "supermemoryai/company-brain",
-   "stars": 1201,
+   "stars": 1202,
    "number": 16,
    "title": "Make a fresh clone pass tests and typecheck, on Windows too",
    "url": "https://github.com/supermemoryai/company-brain/pull/16",
@@ -27,7 +27,7 @@
   },
   {
    "repo": "supermemoryai/company-brain",
-   "stars": 1201,
+   "stars": 1202,
    "number": 14,
    "title": "Fail fast when Code Mode returns a value JSON can't carry",
    "url": "https://github.com/supermemoryai/company-brain/pull/14",
@@ -59,7 +59,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 687,
    "title": "Count a routine's failures from when it was last switched on",
    "url": "https://github.com/CopilotKit/OpenBot/pull/687",
@@ -67,7 +67,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 680,
    "title": "Check text files out with LF, and find test paths on Windows",
    "url": "https://github.com/CopilotKit/OpenBot/pull/680",
@@ -75,7 +75,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 682,
    "title": "Let start.sh and stop.sh see their own processes on Windows",
    "url": "https://github.com/CopilotKit/OpenBot/pull/682",
@@ -83,7 +83,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 683,
    "title": "Say which .env keys are yours without miscounting them, and list Automatic Learning",
    "url": "https://github.com/CopilotKit/OpenBot/pull/683",
@@ -91,7 +91,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 685,
    "title": "Constant-time comparison for the supervisor token (CWE-208)",
    "url": "https://github.com/CopilotKit/OpenBot/pull/685",
@@ -99,7 +99,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 686,
    "title": "Refuse a tenant package that repeats itself instead of failing at boot",
    "url": "https://github.com/CopilotKit/OpenBot/pull/686",
@@ -107,7 +107,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 688,
    "title": "Give a package skill's slug the shape the skills API accepts",
    "url": "https://github.com/CopilotKit/OpenBot/pull/688",
@@ -115,7 +115,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 689,
    "title": "Keep a channel cursor to the microsecond so no channel falls between pages",
    "url": "https://github.com/CopilotKit/OpenBot/pull/689",
@@ -123,7 +123,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 690,
    "title": "Answer a refused credential revoke or rotation with 404 or 409, not 500",
    "url": "https://github.com/CopilotKit/OpenBot/pull/690",
@@ -131,7 +131,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 692,
    "title": "Take a proxy password with a bare % as written instead of failing every command",
    "url": "https://github.com/CopilotKit/OpenBot/pull/692",
@@ -139,7 +139,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 706,
    "title": "Refuse a malformed IP range in an egress rule instead of reading it as /0",
    "url": "https://github.com/CopilotKit/OpenBot/pull/706",
@@ -147,7 +147,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 707,
    "title": "Fit a webhook payload whose top-level fields alone exceed the cap, instead of looping forever",
    "url": "https://github.com/CopilotKit/OpenBot/pull/707",
@@ -155,7 +155,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 708,
    "title": "Address only the longer of two @names in a group, and not a Bot named by an email address",
    "url": "https://github.com/CopilotKit/OpenBot/pull/708",
@@ -163,7 +163,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 709,
    "title": "Answer a policy-refused memory sync with 400 and its reason, not 503",
    "url": "https://github.com/CopilotKit/OpenBot/pull/709",
@@ -171,7 +171,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 710,
    "title": "Reach IPv6 addresses over plain HTTP and through an IPv6 upstream in the egress filter",
    "url": "https://github.com/CopilotKit/OpenBot/pull/710",
@@ -179,7 +179,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 712,
    "title": "Answer a non-JSON body to the approvals API with 400, not 500",
    "url": "https://github.com/CopilotKit/OpenBot/pull/712",
@@ -187,7 +187,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 713,
    "title": "Keep a Bot's saved group reply when handing it on fails",
    "url": "https://github.com/CopilotKit/OpenBot/pull/713",
@@ -195,7 +195,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 691,
    "title": "Make a repeat channel delete a no-op instead of a second announcement and audit row",
    "url": "https://github.com/CopilotKit/OpenBot/pull/691",
@@ -203,7 +203,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 731,
    "title": "Offer coordination tools only to a run that may call them",
    "url": "https://github.com/CopilotKit/OpenBot/pull/731",
@@ -211,7 +211,7 @@
   },
   {
    "repo": "CopilotKit/OpenDots",
-   "stars": 6989,
+   "stars": 6990,
    "number": 35,
    "title": "Make npm run dev and check-format work on Windows",
    "url": "https://github.com/CopilotKit/OpenDots/pull/35",
@@ -227,7 +227,7 @@
   },
   {
    "repo": "CopilotKit/OpenBot",
-   "stars": 17226,
+   "stars": 17245,
    "number": 788,
    "title": "Deduplicate a Bot-formed memory per Bot, and keep forgetting person-wide",
    "url": "https://github.com/CopilotKit/OpenBot/pull/788",
@@ -235,7 +235,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17392,
+   "stars": 17395,
    "number": 4659,
    "title": "Keep the suggestion fence in inline /improve threads",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4659",
@@ -243,7 +243,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17392,
+   "stars": 17395,
    "number": 4796,
    "title": "Retry MR diffs with 20 per page when GitLab answers HTTP 500",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4796",
@@ -251,7 +251,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17392,
+   "stars": 17395,
    "number": 4794,
    "title": "Give each custom risk shape search a time budget",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4794",
@@ -267,7 +267,7 @@
   },
   {
    "repo": "The-PR-Agent/pr-agent",
-   "stars": 17392,
+   "stars": 17395,
    "number": 4797,
    "title": "Add an opt-in CI artifact findings section",
    "url": "https://github.com/The-PR-Agent/pr-agent/pull/4797",
@@ -275,7 +275,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 2999,
    "title": "List Rust as a prerequisite for bun run dev",
    "url": "https://github.com/nuphos/nuphos/pull/2999",
@@ -283,7 +283,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 3038,
    "title": "Don't start a signed-out CLI to read its models",
    "url": "https://github.com/nuphos/nuphos/pull/3038",
@@ -291,7 +291,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 3357,
    "title": "Cancel a PR's older Android run when it gets a new push",
    "url": "https://github.com/nuphos/nuphos/pull/3357",
@@ -299,7 +299,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 3359,
    "title": "Run typecheck, tests and the build on Linux",
    "url": "https://github.com/nuphos/nuphos/pull/3359",
@@ -307,7 +307,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 3370,
    "title": "Cover the MCP server entry point",
    "url": "https://github.com/nuphos/nuphos/pull/3370",
@@ -331,7 +331,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 3372,
    "title": "Say a paused Box resumes on send instead of offline",
    "url": "https://github.com/nuphos/nuphos/pull/3372",
@@ -339,7 +339,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 4459,
    "title": "Move the status builders out of the two files on the line cap",
    "url": "https://github.com/nuphos/nuphos/pull/4459",
@@ -347,7 +347,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 4143,
    "title": "Log a permission request lost to a restarting host as a warning",
    "url": "https://github.com/nuphos/nuphos/pull/4143",
@@ -355,7 +355,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 4141,
    "title": "Push a Bot's rename and face to every chat it is in",
    "url": "https://github.com/nuphos/nuphos/pull/4141",
@@ -371,7 +371,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 5302,
    "title": "Log once when a computer's agent signs out",
    "url": "https://github.com/nuphos/nuphos/pull/5302",
@@ -379,7 +379,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 5346,
    "title": "Stop resuming archived conversations after a runtime reconnect",
    "url": "https://github.com/nuphos/nuphos/pull/5346",
@@ -387,7 +387,7 @@
   },
   {
    "repo": "nuphos/nuphos",
-   "stars": 1163,
+   "stars": 1166,
    "number": 5299,
    "title": "Keep report_task data in a session with no parent",
    "url": "https://github.com/nuphos/nuphos/pull/5299",
@@ -395,7 +395,7 @@
   },
   {
    "repo": "llm-d/llm-d-router",
-   "stars": 535,
+   "stars": 536,
    "number": 5944,
    "title": "Remove repeated ports from epp.endpoint_target_ports",
    "url": "https://github.com/llm-d/llm-d-router/pull/5944",
@@ -403,7 +403,7 @@
   },
   {
    "repo": "llm-d/llm-d-router",
-   "stars": 535,
+   "stars": 536,
    "number": 5942,
    "title": "Share startup config checks with --validate-config",
    "url": "https://github.com/llm-d/llm-d-router/pull/5942",
@@ -411,7 +411,7 @@
   },
   {
    "repo": "llm-d/llm-d-router",
-   "stars": 535,
+   "stars": 536,
    "number": 5945,
    "title": "Warn when enableEviction is ignored",
    "url": "https://github.com/llm-d/llm-d-router/pull/5945",
@@ -653,7 +653,7 @@
   },
   {
    "repo": "supermemoryai/company-brain",
-   "stars": 1201,
+   "stars": 1202,
    "number": 20,
    "title": "Let DMs read the private channels you're in",
    "url": "https://github.com/supermemoryai/company-brain/pull/20",
@@ -677,7 +677,7 @@
   },
   {
    "repo": "supermemoryai/company-brain",
-   "stars": 1201,
+   "stars": 1202,
    "number": 22,
    "title": "Let a read-only lease be upgraded to write",
    "url": "https://github.com/supermemoryai/company-brain/pull/22",
@@ -685,7 +685,7 @@
   },
   {
    "repo": "vllm-project/vllm",
-   "stars": 100023,
+   "stars": 100054,
    "number": 68133,
    "title": "Keep prefill stats consistent after recovered KV load failure",
    "url": "https://github.com/vllm-project/vllm/pull/68133",
@@ -693,7 +693,7 @@
   },
   {
    "repo": "sgl-project/sglang",
-   "stars": 40372,
+   "stars": 40385,
    "number": 51862,
    "title": "Weight_exporter: Return failure for an uninitialized send group instead of crashing",
    "url": "https://github.com/sgl-project/sglang/pull/51862",
@@ -709,7 +709,7 @@
   },
   {
    "repo": "traceroot-ai/traceroot",
-   "stars": 1779,
+   "stars": 1783,
    "number": 3231,
    "title": "Read an explicit bucket's width when marking a bucket partial",
    "url": "https://github.com/traceroot-ai/traceroot/pull/3231",
@@ -717,7 +717,7 @@
   },
   {
    "repo": "traceroot-ai/traceroot",
-   "stars": 1779,
+   "stars": 1783,
    "number": 3232,
    "title": "Fill a session's input/output only from traces in the window",
    "url": "https://github.com/traceroot-ai/traceroot/pull/3232",
@@ -725,7 +725,7 @@
   },
   {
    "repo": "traceroot-ai/traceroot",
-   "stars": 1779,
+   "stars": 1783,
    "number": 3233,
    "title": "Keep a span's attributes when it also sets explicit metadata",
    "url": "https://github.com/traceroot-ai/traceroot/pull/3233",
@@ -733,7 +733,7 @@
   },
   {
    "repo": "traceroot-ai/traceroot",
-   "stars": 1779,
+   "stars": 1783,
    "number": 3300,
    "title": "Keep unextracted gen_ai.* attributes in span metadata",
    "url": "https://github.com/traceroot-ai/traceroot/pull/3300",
@@ -741,7 +741,7 @@
   },
   {
    "repo": "traceroot-ai/traceroot",
-   "stars": 1779,
+   "stars": 1783,
    "number": 3301,
    "title": "Run backend tests in parallel with pytest-xdist",
    "url": "https://github.com/traceroot-ai/traceroot/pull/3301",
@@ -749,7 +749,7 @@
   },
   {
    "repo": "traceroot-ai/traceroot",
-   "stars": 1779,
+   "stars": 1783,
    "number": 3302,
    "title": "Split frontend tests across four runners",
    "url": "https://github.com/traceroot-ai/traceroot/pull/3302",
@@ -765,7 +765,7 @@
   },
   {
    "repo": "microsoft/terminal",
-   "stars": 105802,
+   "stars": 105804,
    "number": 21136,
    "title": "Don't snap panes to a grid that has no size yet",
    "url": "https://github.com/microsoft/terminal/pull/21136",
